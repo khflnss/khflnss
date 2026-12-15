@@ -1,41 +1,41 @@
-# 🌸 Hi there! I'm Auliya Nissa (`khflnss`) 🐱
+# 🩵 Hi there! I'm Auliya Nissa (`khflnss`) 🐱
 
-Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desain visual bernuansa pastel dan *aesthetic*.
+Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desain visual bernuansa biru pastel dan *aesthetic*.
 
-> *"Little steps, soft colors, blooming code, and cozy days."* 🌷🐾
+> *"Calm skies, soft blue tones, thoughtful code, and blooming days."* 🌿🐾
 
 ---
 
-## 🌷 About Me
+## 🌊 About Me
 
 - 🎓 **Mahasiswa Informatika** — senang mengeksplorasi logika pemrograman, analisis data, dan antarmuka yang rapi
-- 🎨 **Visual & Design Enthusiast** — menikmati meracik layout, ilustrasi, dan gerak visual bernuansa pastel
-- 🐾 **Cat & Flower Lover** — selalu punya ruang untuk kucing lucu, bunga-bunga, dan suasana tenang
+- 🎨 **Visual & Design Enthusiast** — menikmati meracik layout, ilustrasi, dan gerak visual yang bersih dan *aesthetic*
+- 🐾 **Cat & Botanical Vibe** — suka sentuhan kucing lucu dan aksen bunga/tanaman yang menenangkan
 
 ---
 
-## 🎀 Skills & Tools
+## 💙 Skills & Tools
 
-![Python](https://img.shields.io/badge/Python-F7D6E0?style=for-the-badge&logo=python&logoColor=4A3F35)
-![Jupyter](https://img.shields.io/badge/Jupyter-FDE2E4?style=for-the-badge&logo=jupyter&logoColor=4A3F35)
-![Figma](https://img.shields.io/badge/Figma-E2ECE9?style=for-the-badge&logo=figma&logoColor=4A3F35)
-![Adobe Illustrator](https://img.shields.io/badge/Adobe%20Illustrator-FFF1E6?style=for-the-badge&logo=adobeillustrator&logoColor=4A3F35)
-![Adobe After Effects](https://img.shields.io/badge/Adobe%20After%20Effects-EADCF8?style=for-the-badge&logo=adobeaftereffects&logoColor=4A3F35)
-![Adobe Photoshop](https://img.shields.io/badge/Adobe%20Photoshop-D8E2DC?style=for-the-badge&logo=adobephotoshop&logoColor=4A3F35)
+![Python](https://img.shields.io/badge/Python-CFE8FF?style=for-the-badge&logo=python&logoColor=1E3A5F)
+![Jupyter](https://img.shields.io/badge/Jupyter-DCEEFF?style=for-the-badge&logo=jupyter&logoColor=1E3A5F)
+![Figma](https://img.shields.io/badge/Figma-D6EBF2?style=for-the-badge&logo=figma&logoColor=1E3A5F)
+![Adobe Illustrator](https://img.shields.io/badge/Adobe%20Illustrator-E3F2FD?style=for-the-badge&logo=adobeillustrator&logoColor=1E3A5F)
+![Adobe After Effects](https://img.shields.io/badge/Adobe%20After%20Effects-D8E6FA?style=for-the-badge&logo=adobeaftereffects&logoColor=1E3A5F)
+![Adobe Photoshop](https://img.shields.io/badge/Adobe%20Photoshop-CBE4F9?style=for-the-badge&logo=adobephotoshop&logoColor=1E3A5F)
 
 ---
 
-## 🌸 Featured Project & Links
+## 🌿 Featured Project & Links
 
 - 💸 **Pencatat Pengeluaran** — Aplikasi web pencatat pengeluaran harian dengan `localStorage` dan grafik kategori: [https://khflnss.github.io/pencatat-pengeluaran/](https://khflnss.github.io/pencatat-pengeluaran/)
 - 🔗 **Tautan Lainnya:** *(tambahkan link portofolio, media sosial, atau proyek lain di sini jika ingin ditampilkan)*
 
 ---
 
-## 🐾 Pastel Cat & Flower Corner
+## 🐾 Blue Pastel Cat & Bloom Corner
 
-<!-- Jika punya gambar banner custom (misal banner-kucing-bunga.png) yang di-upload ke repo ini, hapus tanda komentar di bawah dan pakai: -->
-<!-- ![Pastel Cat and Flower Banner](banner-kucing-bunga.png) -->
+<!-- Jika punya gambar banner custom (misal banner-biru-kucing.png) yang di-upload ke repo ini, hapus tanda komentar di bawah dan pakai: -->
+<!-- ![Blue Pastel Cat and Flower Banner](banner-biru-kucing.png) -->
 
 ![Cute Pastel Cat Sticker](https://media.giphy.com/media/JIX9t1j0ZTNXH/giphy.gif)
 
