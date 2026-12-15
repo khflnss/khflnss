@@ -14,7 +14,3 @@ Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desa
 ![Adobe Photoshop](https://img.shields.io/badge/Adobe%20Photoshop-D8E2DC?style=for-the-badge&logo=adobephotoshop&logoColor=4A3F35)
 
 ---
-
-## 🐾 Blue Pastel Cat & Bloom Corner
-
-file:///C:/Users/auliy/Downloads/taman-mochi.html
