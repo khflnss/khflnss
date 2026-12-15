@@ -1,16 +1,6 @@
-# Hi there! I'm khflnss 🐱
+# Hi there! I'm khflnss 🌿🐾
 
-Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desain visual bernuansa biru pastel dan *aesthetic*.
-
-> *"Calm skies, soft blue tones, thoughtful code, and blooming days."* 🌿🐾
-
----
-
-## 🌊 About Me
-
-- 🎓 **Mahasiswa Informatika** — senang mengeksplorasi logika pemrograman, analisis data, dan antarmuka yang rapi
-- 🎨 **Visual & Design Enthusiast** — menikmati meracik layout, ilustrasi, dan gerak visual yang bersih dan *aesthetic*
-- 🐾 **Cat & Botanical Vibe** — suka sentuhan kucing lucu dan aksen bunga/tanaman yang menenangkan
+Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desain visual*.
 
 ---
 
