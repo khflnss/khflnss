@@ -17,4 +17,4 @@ Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desa
 
 ## 🐾 Blue Pastel Cat & Bloom Corner
 
-file:///D:/GitHub%20Nissa/khflnss/animasi-kucing.html
+file:///C:/Users/auliy/Downloads/taman-mochi.html
