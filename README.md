@@ -4,7 +4,7 @@ Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desa
 
 ---
 
-## 🐾 Skills & Tools
+## 💻 Skills & Tools
 
 ![Python](https://img.shields.io/badge/Python-F7D6E0?style=for-the-badge&logo=python&logoColor=4A3F35)
 ![Jupyter](https://img.shields.io/badge/Jupyter-FDE2E4?style=for-the-badge&logo=jupyter&logoColor=4A3F35)
