@@ -37,7 +37,7 @@ Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desa
 <!-- Jika punya gambar banner custom (misal banner-biru-kucing.png) yang di-upload ke repo ini, hapus tanda komentar di bawah dan pakai: -->
 <!-- ![Blue Pastel Cat and Flower Banner](banner-biru-kucing.png) -->
 
-![Cute Pastel Cat Sticker](https://media.giphy.com/media/JIX9t1j0ZTNXH/giphy.gif)
+![Blue Pastel Cat Animation](https://media.giphy.com/media/JIX9t1j0ZTNXH/giphy.gif)
 
 <!-- Opsional: Jika ingin menambahkan animasi pada grafik kontribusi via GitHub Actions, gambar SVG/PNG hasilnya bisa dipanggil di sini, misalnya: -->
 <!-- ![Contribution Animation](assets/github-contribution-grid-snake.svg) -->
