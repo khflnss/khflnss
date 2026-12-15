@@ -1,91 +1,303 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <title>Blue Pastel Cat & Bloom</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #eef6ff;
-    }
-    .card {
-      width: 480px;
-      height: 220px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #e6f2ff 0%, #d8ecff 100%);
-      box-shadow: 0 10px 30px rgba(58, 102, 145, 0.08);
-      display: grid;
-      place-items: center;
-    }
-    .tail {
-      transform-origin: 155px 145px;
-      animation: swingTail 2.6s ease-in-out infinite;
-    }
-    .flower {
-      transform-origin: 340px 95px;
-      animation: spinSlow 9s linear infinite;
-    }
-    .flower-2 {
-      transform-origin: 115px 75px;
-      animation: floatSoft 3.4s ease-in-out infinite;
-    }
-    @keyframes swingTail {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(10deg); }
-    }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taman Mochi</title>
+<meta name="claude:search" content="Mainan interaktif berisi kucing putih bernama Mochi di sebuah taman bunga. Pengunjung memilih kegiatan seperti makan, minum, joget, tidur, dan jalan keliling, lalu melihat mood dan energi Mochi berubah. Tampilan ilustrasi datar berwarna biru dan hijau lembut, mirip hewan peliharaan virtual atau tamagotchi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#dce8ee; --sky:#cfe2ef; --far:#b9d1c5; --near:#a0c1b0; --lawn:#86ae98; --sun:#f4dc9a; --cloud:#f6f9fa;
+  --stem:#5f8f7a; --f1:#e58f86; --f2:#f6f1e6; --f3:#9fb7cb; --f4:#f1d38a;
+  --text:#1f3a4d; --muted:#4d6a7c; --panel:#fbf9f3; --line:#b4c9d4; --act-bg:#1f3a4d; --act-fg:#fbf9f3; --track:#fbf9f3; --focus:#c9594e;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1b25; --sky:#1b3145; --far:#2a4a50; --near:#24433f; --lawn:#1c3732; --sun:#e9eff5; --cloud:#3b5469;
+    --stem:#4f8070; --text:#e6eef3; --muted:#9db3c2; --panel:#182a38; --line:#2f485a; --act-bg:#e6eef3; --act-fg:#13232f; --track:#13232f; --focus:#f0a79f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1b25; --sky:#1b3145; --far:#2a4a50; --near:#24433f; --lawn:#1c3732; --sun:#e9eff5; --cloud:#3b5469;
+  --stem:#4f8070; --text:#e6eef3; --muted:#9db3c2; --panel:#182a38; --line:#2f485a; --act-bg:#e6eef3; --act-fg:#13232f; --track:#13232f; --focus:#f0a79f;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 40px}
+header{margin-bottom:18px}
+h1{margin:0 0 4px;font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+header p{margin:0;color:var(--muted);max-width:52ch}
+
+.app{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:stretch}
+
+/* Panggung */
+.stage{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:8/5;min-height:380px;background:var(--sky)}
+.bg{position:absolute;inset:0;width:100%;height:100%}
+.c-sky{fill:var(--sky)}.c-sun{fill:var(--sun)}.c-cloud{fill:var(--cloud)}
+.c-far{fill:var(--far)}.c-near{fill:var(--near)}.c-lawn{fill:var(--lawn)}
+.stem{stroke:var(--stem);stroke-width:3;fill:none;stroke-linecap:round}
+.fl{fill:currentColor}.core{fill:var(--f4)}
+.f1{color:var(--f1)}.f2{color:var(--f2)}.f3{color:var(--f3)}
+.sway{transform-box:fill-box;transform-origin:bottom center;animation:sway 4s ease-in-out infinite}
+.sway:nth-of-type(2n){animation-duration:5s;animation-delay:-1.4s}
+.sway:nth-of-type(3n){animation-duration:3.6s;animation-delay:-2.2s}
+.cloud{animation:drift 18s ease-in-out infinite alternate}
+
+/* Meter */
+.hud{position:absolute;top:14px;left:16px;display:grid;gap:7px;z-index:5}
+.meter{display:grid;grid-template-columns:48px 104px;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.track{height:7px;border-radius:7px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:var(--v);background:var(--text);border-radius:7px;transition:width .4s ease}
+
+/* Kucing */
+#cat{position:absolute;left:50%;bottom:8%;width:clamp(150px,26%,210px);aspect-ratio:1;transform:translateX(calc(-50% + var(--x,0px)));z-index:4}
+.shadow{position:absolute;left:16%;right:16%;bottom:3%;height:7%;border-radius:50%;background:#1f3a4d;opacity:.16}
+#flip{position:absolute;inset:0;transform-origin:center bottom;transition:transform .18s ease}
+#cat svg{width:100%;height:100%;display:block;overflow:visible}
+.bubble{position:absolute;left:50%;bottom:calc(100% - 8px);transform:translateX(-50%);width:max-content;max-width:210px;padding:7px 12px;border:2px solid #1f3a4d;border-radius:14px;background:var(--panel);color:var(--text);font-size:13px;font-weight:600;line-height:1.35;text-align:center;z-index:6}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:var(--panel);border:2px solid #1f3a4d;border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
+.fx{position:absolute;top:2%;opacity:0;font-weight:800;pointer-events:none;z-index:5}
+.fx-z{right:4%;font-size:17px;color:#1f3a4d}
+.fx-m{left:4%;font-size:20px;color:#1f3a4d}
+.fx-h{right:6%;font-size:18px;color:var(--f1)}
+[data-mode=sleep] .fx-z{animation:rise 2.6s ease-in-out infinite}
+[data-mode=dance] .fx-m{animation:rise 1.6s ease-in-out infinite}
+[data-mode=eat] .fx-h,[data-mode=drink] .fx-h{animation:rise 1.8s ease-in-out infinite}
+
+.tail{transform-origin:62px 152px;animation:tail 2.6s ease-in-out infinite}
+[data-mode=idle] .body{animation:breathe 3.2s ease-in-out infinite}
+[data-mode=walk] .body{animation:bob .45s ease-in-out infinite}
+[data-mode=walk] .pl{animation:stepL .45s ease-in-out infinite}
+[data-mode=walk] .pr{animation:stepR .45s ease-in-out infinite}
+[data-mode=walk] .tail{animation-duration:.7s}
+[data-mode=dance] .body{animation:hop .55s ease-in-out infinite}
+[data-mode=dance] .head{transform-origin:102px 92px;animation:sway2 .55s ease-in-out infinite alternate}
+[data-mode=dance] .tail{animation-duration:.45s}
+[data-mode=eat] .head,[data-mode=drink] .head{transform-origin:102px 98px;animation:nod .55s ease-in-out infinite}
+[data-mode=sleep] .body{animation:sleep 3.6s ease-in-out infinite}
+[data-mode=sleep] .tail{animation-duration:5s}
+.e-open{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.e-happy,.e-sleep,.m-eat,.prop{display:none}
+[data-mode=eat] .e-open,[data-mode=drink] .e-open,[data-mode=dance] .e-open,[data-mode=sleep] .e-open{display:none}
+[data-mode=eat] .e-happy,[data-mode=drink] .e-happy,[data-mode=dance] .e-happy{display:block}
+[data-mode=sleep] .e-sleep{display:block}
+[data-mode=eat] .m-norm,[data-mode=drink] .m-norm{display:none}
+[data-mode=eat] .m-eat,[data-mode=drink] .m-eat{display:block}
+[data-mode=eat] .p-bowl,[data-mode=drink] .p-bottle{display:block}
+[data-mode=eat] .p-bottle,[data-mode=drink] .p-bowl{display:none}
+
+/* Kegiatan */
+.rail{display:flex;flex-direction:column;gap:8px}
+.act{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-weight:600;font-size:14px;text-align:left;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.act svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act:hover{border-color:var(--text)}
+.act[aria-pressed=true]{background:var(--act-bg);color:var(--act-fg);border-color:var(--act-bg)}
+.act:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+@media (max-width:720px){
+  .wrap{padding:20px 14px 32px}
+  .app{grid-template-columns:1fr}
+  .rail{display:grid;grid-template-columns:repeat(3,1fr)}
+  .act{flex-direction:column;justify-content:center;gap:4px;padding:10px 6px;text-align:center;font-size:13px}
+}
+
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(16px)}}
+@keyframes tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(12deg)}}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025)}}
+@keyframes sleep{0%,100%{transform:translateY(5px) scaleY(.95)}50%{transform:translateY(3px) scaleY(.99)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes stepL{0%,100%{transform:translateX(-3px)}50%{transform:translateX(4px)}}
+@keyframes stepR{0%,100%{transform:translateX(4px)}50%{transform:translateX(-3px)}}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes sway2{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes nod{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(7px) rotate(8deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}40%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
 </head>
 <body>
-  <div class="card">
-    <svg width="440" height="190" viewBox="0 0 440 190" xmlns="http://www.w3.org/2000/svg">
-      <!-- Aksen bunga kecil kiri -->
-      <g class="flower-2">
-        <circle cx="115" cy="67" r="7" fill="#b8dcff" />
-        <circle cx="123" cy="75" r="7" fill="#c7e4ff" />
-        <circle cx="115" cy="83" r="7" fill="#b8dcff" />
-        <circle cx="107" cy="75" r="7" fill="#c7e4ff" />
-        <circle cx="115" cy="75" r="5" fill="#fff7d6" />
-      </g>
+<div class="wrap">
+  <header>
+    <h1>Taman Mochi</h1>
+    <p>Mochi tinggal di taman ini. Beri makan, ajak joget, atau biarkan ia tidur siang.</p>
+  </header>
 
-      <!-- Ekor kucing -->
-      <path class="tail" d="M 155 145 Q 115 130 122 95" fill="none" stroke="#8ab8e6" stroke-width="10" stroke-linecap="round" />
+  <div class="app">
+    <div class="stage" id="stage">
+      <svg class="bg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <g id="petals">
+            <circle class="fl" cx="0" cy="-6" r="4.6"/><circle class="fl" cx="5.7" cy="-1.9" r="4.6"/>
+            <circle class="fl" cx="3.5" cy="4.9" r="4.6"/><circle class="fl" cx="-3.5" cy="4.9" r="4.6"/>
+            <circle class="fl" cx="-5.7" cy="-1.9" r="4.6"/><circle class="core" r="3"/>
+          </g>
+        </defs>
+        <rect class="c-sky" width="800" height="500"/>
+        <circle class="c-sun" cx="650" cy="96" r="36"/>
+        <g class="cloud"><ellipse class="c-cloud" cx="150" cy="100" rx="46" ry="14"/><circle class="c-cloud" cx="130" cy="92" r="16"/><circle class="c-cloud" cx="166" cy="90" r="13"/></g>
+        <path class="c-far" d="M0 300 Q200 240 420 290 T800 270 V500 H0Z"/>
+        <path class="c-near" d="M0 340 Q260 295 520 335 T800 320 V500 H0Z"/>
+        <path class="c-lawn" d="M0 388 Q400 360 800 388 V500 H0Z"/>
+        <g class="sway f1"><path class="stem" d="M70 462v-38"/><use href="#petals" x="70" y="418"/></g>
+        <g class="sway f2"><path class="stem" d="M160 470v-34"/><use href="#petals" x="160" y="430"/></g>
+        <g class="sway f3"><path class="stem" d="M235 460v-30"/><use href="#petals" x="235" y="425"/></g>
+        <g class="sway f3"><path class="stem" d="M570 462v-36"/><use href="#petals" x="570" y="420"/></g>
+        <g class="sway f1"><path class="stem" d="M640 472v-34"/><use href="#petals" x="640" y="432"/></g>
+        <g class="sway f2"><path class="stem" d="M735 460v-38"/><use href="#petals" x="735" y="416"/></g>
+      </svg>
 
-      <!-- Badan kucing -->
-      <ellipse cx="195" cy="138" rx="42" ry="32" fill="#f7fbff" stroke="#8ab8e6" stroke-width="3" />
+      <div class="hud">
+        <div class="meter"><span>Mood</span><div class="track" role="progressbar" aria-label="Mood" aria-valuemin="0" aria-valuemax="100" id="mood-t"><i id="mood"></i></div></div>
+        <div class="meter"><span>Energi</span><div class="track" role="progressbar" aria-label="Energi" aria-valuemin="0" aria-valuemax="100" id="energy-t"><i id="energy"></i></div></div>
+      </div>
 
-      <!-- Kepala kucing -->
-      <polygon points="172,86 164,62 188,76" fill="#f7fbff" stroke="#8ab8e6" stroke-width="3" stroke-linejoin="round" />
-      <polygon points="218,86 226,62 202,76" fill="#f7fbff" stroke="#8ab8e6" stroke-width="3" stroke-linejoin="round" />
-      <circle cx="195" cy="96" r="28" fill="#f7fbff" stroke="#8ab8e6" stroke-width="3" />
+      <div id="cat">
+        <div class="bubble" id="bubble" aria-live="polite">Mochi lagi santai di taman.</div>
+        <div class="shadow"></div>
+        <span class="fx fx-z">Z z z</span><span class="fx fx-m">♪ ♫</span><span class="fx fx-h">♥</span>
+        <div id="flip">
+          <svg viewBox="0 0 205 205" aria-hidden="true">
+            <g class="body">
+              <path class="tail" d="M62 152C26 148 24 106 46 100C59 96 62 116 50 122" fill="none" stroke="#1f3a4d" stroke-width="16" stroke-linecap="round"/>
+              <path class="tail" d="M62 152C26 148 24 106 46 100C59 96 62 116 50 122" fill="none" stroke="#9fb7cb" stroke-width="9" stroke-linecap="round"/>
+              <ellipse cx="102" cy="150" rx="40" ry="30" fill="#fbf9f3" stroke="#1f3a4d" stroke-width="3"/>
+              <ellipse class="pl" cx="85" cy="175" rx="11" ry="7.5" fill="#fbf9f3" stroke="#1f3a4d" stroke-width="3"/>
+              <ellipse class="pr" cx="119" cy="175" rx="11" ry="7.5" fill="#fbf9f3" stroke="#1f3a4d" stroke-width="3"/>
+              <g class="head">
+                <path d="M58 70L47 26L86 50Z" fill="#9fb7cb" stroke="#1f3a4d" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M61 64L55 37L78 52Z" fill="#f3c9c4"/>
+                <path d="M146 70L157 26L118 50Z" fill="#9fb7cb" stroke="#1f3a4d" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M143 64L149 37L126 52Z" fill="#f3c9c4"/>
+                <ellipse cx="102" cy="88" rx="56" ry="43" fill="#fbf9f3" stroke="#1f3a4d" stroke-width="3"/>
+                <path d="M80 52Q102 38 124 52Q113 68 102 62Q91 68 80 52Z" fill="#9fb7cb"/>
+                <g class="e-open">
+                  <ellipse cx="78" cy="90" rx="7" ry="9" fill="#1f3a4d"/><circle cx="80" cy="86" r="2.6" fill="#fff"/>
+                  <ellipse cx="126" cy="90" rx="7" ry="9" fill="#1f3a4d"/><circle cx="128" cy="86" r="2.6" fill="#fff"/>
+                </g>
+                <g class="e-happy" fill="none" stroke="#1f3a4d" stroke-width="3.4" stroke-linecap="round">
+                  <path d="M69 92Q78 80 87 92"/><path d="M117 92Q126 80 135 92"/>
+                </g>
+                <g class="e-sleep" fill="none" stroke="#1f3a4d" stroke-width="3" stroke-linecap="round">
+                  <path d="M69 90Q78 96 87 90"/><path d="M117 90Q126 96 135 90"/>
+                </g>
+                <ellipse cx="62" cy="102" rx="8" ry="4.6" fill="#f3b8b0" opacity=".75"/>
+                <ellipse cx="142" cy="102" rx="8" ry="4.6" fill="#f3b8b0" opacity=".75"/>
+                <path d="M98 98H106L102 103Z" fill="#e58f86"/>
+                <path class="m-norm" d="M95 106Q98.5 110 102 105.5Q105.5 110 109 106" fill="none" stroke="#1f3a4d" stroke-width="2.4" stroke-linecap="round"/>
+                <ellipse class="m-eat" cx="102" cy="108" rx="4.5" ry="4" fill="#e58f86" stroke="#1f3a4d" stroke-width="2"/>
+                <g stroke="#1f3a4d" stroke-width="1.8" stroke-linecap="round" opacity=".45">
+                  <path d="M38 92L53 94M38 100L53 99M166 92L151 94M166 100L151 99"/>
+                </g>
+              </g>
+              <g class="prop p-bottle" transform="translate(88 128)">
+                <rect x="6" width="16" height="8" rx="3" fill="#9fb7cb" stroke="#1f3a4d" stroke-width="2.4"/>
+                <rect x="2" y="8" width="24" height="28" rx="6" fill="#fbf9f3" stroke="#1f3a4d" stroke-width="2.4"/>
+                <rect x="4.5" y="19" width="19" height="15" rx="4" fill="#cfe2ef"/>
+              </g>
+              <g class="prop p-bowl" transform="translate(76 146)">
+                <circle cx="18" cy="4" r="4" fill="#d99b66"/><circle cx="26" cy="3" r="4.5" fill="#c98752"/><circle cx="34" cy="4" r="4" fill="#d99b66"/>
+                <path d="M6 5H46L40 20C39 22 37 23 34 23H18C15 23 13 22 12 20Z" fill="#9fb7cb" stroke="#1f3a4d" stroke-width="2.4" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
 
-      <!-- Wajah kucing -->
-      <circle cx="185" cy="95" r="3" fill="#355370" />
-      <circle cx="205" cy="95" r="3" fill="#355370" />
-      <circle cx="178" cy="101" r="4.5" fill="#cfe6ff" opacity="0.85" />
-      <circle cx="212" cy="101" r="4.5" fill="#cfe6ff" opacity="0.85" />
-      <polygon points="195,99 192,103 198,103" fill="#8ab8e6" />
-      <path d="M 190 106 Q 195 110 200 106" fill="none" stroke="#355370" stroke-width="2" stroke-linecap="round" />
-
-      <!-- Bunga berputar di kanan -->
-      <g class="flower">
-        <circle cx="340" cy="77" r="11" fill="#a8d3ff" />
-        <circle cx="358" cy="95" r="11" fill="#bddfff" />
-        <circle cx="340" cy="113" r="11" fill="#a8d3ff" />
-        <circle cx="322" cy="95" r="11" fill="#bddfff" />
-        <circle cx="340" cy="95" r="7" fill="#fff6d1" />
-      </g>
-    </svg>
+    <nav class="rail" aria-label="Kegiatan Mochi">
+      <button class="act" data-act="eat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 8-6 12-3l4-3v12l-4-3c-4 3-9 2-12-3z"/><circle cx="8" cy="11" r=".6"/></svg><span>Makan</span></button>
+      <button class="act" data-act="drink" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M9 3v4l-2 3v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V10l-2-3V3M7 14h10"/></svg><span>Minum</span></button>
+      <button class="act" data-act="dance" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Joget</span></button>
+      <button class="act" data-act="sleep" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Tidur</span></button>
+      <button class="act" data-act="walk" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><span>Jalan</span></button>
+      <button class="act" data-act="idle" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l8-8"/></svg><span>Santai</span></button>
+    </nav>
   </div>
+</div>
+
+<script>
+const stage = document.getElementById("stage");
+const cat = document.getElementById("cat");
+const flip = document.getElementById("flip");
+const bubble = document.getElementById("bubble");
+const buttons = document.querySelectorAll(".act");
+
+const say = {
+  idle: "Mochi lagi santai di taman.",
+  eat: "Nyam nyam. Ikannya enak!",
+  drink: "Glek glek. Susunya segar.",
+  dance: "Ayo joget bareng Mochi!",
+  sleep: "Zzz… Mochi tidur siang.",
+  walk: "Mochi keliling taman.",
+  tired: "Mochi capek. Biarkan tidur dulu.",
+  bored: "Mochi kelihatan bosan. Ajak joget?"
+};
+// [mood, energi] yang berubah tiap kegiatan
+const effect = { idle: [0, 0], eat: [10, 12], drink: [8, 10], dance: [14, -10], sleep: [0, 20], walk: [6, -8] };
+
+let mood = 65, energy = 75, mode = "idle";
+let x = 0, dir = 1, last = 0, raf = 0;
+
+const clamp = v => Math.max(0, Math.min(100, v));
+
+function render() {
+  [["mood", mood], ["energy", energy]].forEach(([id, v]) => {
+    document.getElementById(id).style.setProperty("--v", v + "%");
+    document.getElementById(id + "-t").setAttribute("aria-valuenow", Math.round(v));
+  });
+}
+
+function walkLoop(t) {
+  if (mode !== "walk") return;
+  const dt = Math.min(t - last, 50) / 1000;
+  last = t;
+  const limit = stage.clientWidth * 0.28;
+  x += dir * 80 * dt;
+  if (Math.abs(x) >= limit) { x = Math.sign(x) * limit; dir = -dir; }
+  cat.style.setProperty("--x", x + "px");
+  flip.style.transform = "scaleX(" + dir + ")";
+  raf = requestAnimationFrame(walkLoop);
+}
+
+function setMode(next) {
+  if (next === "dance" && energy < 20) { bubble.textContent = say.tired; return; }
+  cancelAnimationFrame(raf);
+  mode = next;
+  stage.dataset.mode = next;
+  buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.act === next)));
+  mood = clamp(mood + effect[next][0]);
+  energy = clamp(energy + effect[next][1]);
+  bubble.textContent = say[next];
+  render();
+  if (next === "walk") { last = performance.now(); raf = requestAnimationFrame(walkLoop); }
+}
+
+buttons.forEach(b => b.addEventListener("click", () => setMode(b.dataset.act)));
+
+// Seiring waktu Mochi pelan-pelan bosan dan lelah
+setInterval(() => {
+  mood = clamp(mood - 1);
+  energy = clamp(energy + (mode === "sleep" ? 3 : -1));
+  render();
+  if (mode === "idle" && mood < 30) bubble.textContent = say.bored;
+}, 5000);
+
+stage.dataset.mode = "idle";
+render();
+</script>
 </body>
 </html>
