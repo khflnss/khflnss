@@ -1,6 +1,6 @@
 # Hi there! I'm khflnss 🌿🐾
 
-Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desain visual*.
+Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desain visual.
 
 ---
 
