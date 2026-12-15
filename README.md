@@ -6,12 +6,12 @@ Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desa
 
 ## 🐾 Skills & Tools
 
-![Python](https://img.shields.io/badge/Python-CFE8FF?style=for-the-badge&logo=python&logoColor=1E3A5F)
-![Jupyter](https://img.shields.io/badge/Jupyter-DCEEFF?style=for-the-badge&logo=jupyter&logoColor=1E3A5F)
-![Figma](https://img.shields.io/badge/Figma-D6EBF2?style=for-the-badge&logo=figma&logoColor=1E3A5F)
-![Adobe Illustrator](https://img.shields.io/badge/Adobe%20Illustrator-E3F2FD?style=for-the-badge&logo=adobeillustrator&logoColor=1E3A5F)
-![Adobe After Effects](https://img.shields.io/badge/Adobe%20After%20Effects-D8E6FA?style=for-the-badge&logo=adobeaftereffects&logoColor=1E3A5F)
-![Adobe Photoshop](https://img.shields.io/badge/Adobe%20Photoshop-CBE4F9?style=for-the-badge&logo=adobephotoshop&logoColor=1E3A5F)
+![Python](https://img.shields.io/badge/Python-F7D6E0?style=for-the-badge&logo=python&logoColor=4A3F35)
+![Jupyter](https://img.shields.io/badge/Jupyter-FDE2E4?style=for-the-badge&logo=jupyter&logoColor=4A3F35)
+![Figma](https://img.shields.io/badge/Figma-E2ECE9?style=for-the-badge&logo=figma&logoColor=4A3F35)
+![Adobe Illustrator](https://img.shields.io/badge/Adobe%20Illustrator-FFF1E6?style=for-the-badge&logo=adobeillustrator&logoColor=4A3F35)
+![Adobe After Effects](https://img.shields.io/badge/Adobe%20After%20Effects-EADCF8?style=for-the-badge&logo=adobeaftereffects&logoColor=4A3F35)
+![Adobe Photoshop](https://img.shields.io/badge/Adobe%20Photoshop-D8E2DC?style=for-the-badge&logo=adobephotoshop&logoColor=4A3F35)
 
 ---
 
