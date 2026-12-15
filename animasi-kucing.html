@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blue Pastel Cat & Bloom</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #eef6ff;
+    }
+    .card {
+      width: 480px;
+      height: 220px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #e6f2ff 0%, #d8ecff 100%);
+      box-shadow: 0 10px 30px rgba(58, 102, 145, 0.08);
+      display: grid;
+      place-items: center;
+    }
+    .tail {
+      transform-origin: 155px 145px;
+      animation: swingTail 2.6s ease-in-out infinite;
+    }
+    .flower {
+      transform-origin: 340px 95px;
+      animation: spinSlow 9s linear infinite;
+    }
+    .flower-2 {
+      transform-origin: 115px 75px;
+      animation: floatSoft 3.4s ease-in-out infinite;
+    }
+    @keyframes swingTail {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg width="440" height="190" viewBox="0 0 440 190" xmlns="http://www.w3.org/2000/svg">
+      <!-- Aksen bunga kecil kiri -->
+      <g class="flower-2">
+        <circle cx="115" cy="67" r="7" fill="#b8dcff" />
+        <circle cx="123" cy="75" r="7" fill="#c7e4ff" />
+        <circle cx="115" cy="83" r="7" fill="#b8dcff" />
+        <circle cx="107" cy="75" r="7" fill="#c7e4ff" />
+        <circle cx="115" cy="75" r="5" fill="#fff7d6" />
+      </g>
+
+      <!-- Ekor kucing -->
+      <path class="tail" d="M 155 145 Q 115 130 122 95" fill="none" stroke="#8ab8e6" stroke-width="10" stroke-linecap="round" />
+
+      <!-- Badan kucing -->
+      <ellipse cx="195" cy="138" rx="42" ry="32" fill="#f7fbff" stroke="#8ab8e6" stroke-width="3" />
+
+      <!-- Kepala kucing -->
+      <polygon points="172,86 164,62 188,76" fill="#f7fbff" stroke="#8ab8e6" stroke-width="3" stroke-linejoin="round" />
+      <polygon points="218,86 226,62 202,76" fill="#f7fbff" stroke="#8ab8e6" stroke-width="3" stroke-linejoin="round" />
+      <circle cx="195" cy="96" r="28" fill="#f7fbff" stroke="#8ab8e6" stroke-width="3" />
+
+      <!-- Wajah kucing -->
+      <circle cx="185" cy="95" r="3" fill="#355370" />
+      <circle cx="205" cy="95" r="3" fill="#355370" />
+      <circle cx="178" cy="101" r="4.5" fill="#cfe6ff" opacity="0.85" />
+      <circle cx="212" cy="101" r="4.5" fill="#cfe6ff" opacity="0.85" />
+      <polygon points="195,99 192,103 198,103" fill="#8ab8e6" />
+      <path d="M 190 106 Q 195 110 200 106" fill="none" stroke="#355370" stroke-width="2" stroke-linecap="round" />
+
+      <!-- Bunga berputar di kanan -->
+      <g class="flower">
+        <circle cx="340" cy="77" r="11" fill="#a8d3ff" />
+        <circle cx="358" cy="95" r="11" fill="#bddfff" />
+        <circle cx="340" cy="113" r="11" fill="#a8d3ff" />
+        <circle cx="322" cy="95" r="11" fill="#bddfff" />
+        <circle cx="340" cy="95" r="7" fill="#fff6d1" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>
