@@ -1,4 +1,4 @@
-# 🩵 Hi there! I'm Auliya Nissa (`khflnss`) 🐱
+# 🩵 Hi there! I'm Auliya (`khflnss`) 🐱
 
 Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desain visual bernuansa biru pastel dan *aesthetic*.
 
