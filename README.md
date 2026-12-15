@@ -1,10 +1,10 @@
-# Hi there! I'm khflnss 🌿🐾
+# Hi there! I'm khflnss 🌿
 
 Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desain visual.
 
 ---
 
-## 💙 Skills & Tools
+## 🐾 Skills & Tools
 
 ![Python](https://img.shields.io/badge/Python-CFE8FF?style=for-the-badge&logo=python&logoColor=1E3A5F)
 ![Jupyter](https://img.shields.io/badge/Jupyter-DCEEFF?style=for-the-badge&logo=jupyter&logoColor=1E3A5F)
