@@ -1,7 +1,3 @@
-# Hi there! I'm Nissa 🌿
-
----
-
 ## 💻 Skills & Tools
 
 ![Python](https://img.shields.io/badge/Python-F7D6E0?style=for-the-badge&logo=python&logoColor=4A3F35)
