@@ -1,4 +1,4 @@
-# 🩵 Hi there! I'm Auliya 🐱
+# Hi there! I'm khflnss 🐱
 
 Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desain visual bernuansa biru pastel dan *aesthetic*.
 
@@ -22,13 +22,6 @@ Mahasiswa Informatika dengan ketertarikan pada pengembangan teknologi serta desa
 ![Adobe Illustrator](https://img.shields.io/badge/Adobe%20Illustrator-E3F2FD?style=for-the-badge&logo=adobeillustrator&logoColor=1E3A5F)
 ![Adobe After Effects](https://img.shields.io/badge/Adobe%20After%20Effects-D8E6FA?style=for-the-badge&logo=adobeaftereffects&logoColor=1E3A5F)
 ![Adobe Photoshop](https://img.shields.io/badge/Adobe%20Photoshop-CBE4F9?style=for-the-badge&logo=adobephotoshop&logoColor=1E3A5F)
-
----
-
-## 🌿 Featured Project & Links
-
-- 💸 **Pencatat Pengeluaran** — Aplikasi web pencatat pengeluaran harian dengan `localStorage` dan grafik kategori: [https://khflnss.github.io/pencatat-pengeluaran/](https://khflnss.github.io/pencatat-pengeluaran/)
-- 🔗 **Tautan Lainnya:** *(tambahkan link portofolio, media sosial, atau proyek lain di sini jika ingin ditampilkan)*
 
 ---
 
